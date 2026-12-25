@@ -4,23 +4,32 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
+  FileText,
   Download,
   Github,
   Linkedin,
   Mail,
   Layers,
-  Sparkles,
-  Award,
-  Brain,
+  Terminal,
 } from "lucide-react";
 import { META } from "@/data/meta";
 import { fadeUp, fadeIn, scaleIn, staggerContainer } from "@/lib/motion";
 
 const TITLES = [
-  "Data Scientist",
   "Machine Learning Engineer",
-  "AI Developer",
-  "Intelligent Systems Specialist",
+  "Deep Learning & NLP Developer",
+  "Computer Vision & MLOps Engineer",
+  "Agentic AI Systems Builder",
+];
+
+const STACK_PILLS = [
+  "PyTorch",
+  "AraBERTv02",
+  "YOLO11s",
+  "FastAPI",
+  "ChromaDB RAG",
+  "Next.js",
+  "Docker",
 ];
 
 function TypewriterTitle() {
@@ -29,29 +38,30 @@ function TypewriterTitle() {
   const [reverse, setReverse] = useState(false);
 
   useEffect(() => {
-    if (subIndex === TITLES[index].length + 1 && !reverse) {
-      const timeout = setTimeout(() => setReverse(true), 2200);
-      return () => clearTimeout(timeout);
+    if (subIndex >= TITLES[index].length && !reverse) {
+      const pause = setTimeout(() => setReverse(true), 2100);
+      return () => clearTimeout(pause);
     }
 
-    if (subIndex === 0 && reverse) {
-      setReverse(false);
-      setIndex((prev) => (prev + 1) % TITLES.length);
-      return;
+    if (subIndex <= 0 && reverse) {
+      const nextWord = setTimeout(() => {
+        setReverse(false);
+        setIndex((prev) => (prev + 1) % TITLES.length);
+      }, 180);
+      return () => clearTimeout(nextWord);
     }
 
-    const timeout = setTimeout(
+    const tick = setTimeout(
       () => {
         setSubIndex((prev) => prev + (reverse ? -1 : 1));
       },
-      reverse ? 40 : 80
+      reverse ? 36 : 72
     );
 
-    return () => clearTimeout(timeout);
+    return () => clearTimeout(tick);
   }, [subIndex, index, reverse]);
 
-  const currentText = TITLES[index];
-  const displayed = currentText.substring(0, subIndex);
+  const displayed = TITLES[index].substring(0, subIndex);
 
   return (
     <span style={{ color: "var(--accent)" }}>
@@ -94,8 +104,8 @@ function InkBrushBackground() {
           maxWidth: 750,
           maxHeight: 750,
           background:
-            "radial-gradient(ellipse at center, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.02) 50%, transparent 75%)",
-          filter: "blur(50px)",
+            "radial-gradient(ellipse at center, rgba(212,175,55,0.09) 0%, rgba(56,189,248,0.03) 50%, transparent 75%)",
+          filter: "blur(55px)",
         }}
       />
       <div
@@ -108,7 +118,7 @@ function InkBrushBackground() {
           maxWidth: 600,
           maxHeight: 600,
           background:
-            "radial-gradient(circle, rgba(74,155,127,0.06) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(52,211,153,0.06) 0%, transparent 70%)",
           filter: "blur(60px)",
         }}
       />
@@ -117,8 +127,8 @@ function InkBrushBackground() {
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(circle, rgba(212,175,55,0.1) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
+            "radial-gradient(circle, rgba(212,175,55,0.11) 1px, transparent 1px)",
+          backgroundSize: "44px 44px",
           maskImage:
             "radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%)",
           WebkitMaskImage:
@@ -129,23 +139,36 @@ function InkBrushBackground() {
   );
 }
 
+const PARTICLES = [
+  { x: 12, y: 20, size: 3, delay: 0, duration: 4.8 },
+  { x: 85, y: 15, size: 2, delay: 0.8, duration: 5.6 },
+  { x: 70, y: 70, size: 4, delay: 1.4, duration: 6.2 },
+  { x: 25, y: 75, size: 2, delay: 2.1, duration: 4.5 },
+  { x: 90, y: 55, size: 3, delay: 0.4, duration: 5.9 },
+  { x: 45, y: 10, size: 2, delay: 1.8, duration: 6.4 },
+  { x: 5, y: 50, size: 2, delay: 0.9, duration: 5.2 },
+  { x: 60, y: 85, size: 3, delay: 1.2, duration: 6.0 },
+];
+
 function FloatingParticle({
   x,
   y,
   size,
   delay,
+  duration,
 }: {
   x: number;
   y: number;
   size: number;
   delay: number;
+  duration: number;
 }) {
   return (
     <motion.div
       aria-hidden
       animate={{ y: [0, -20, 0], opacity: [0.3, 0.8, 0.3] }}
       transition={{
-        duration: 4 + Math.random() * 3,
+        duration,
         delay,
         repeat: Infinity,
         ease: "easeInOut",
@@ -164,22 +187,10 @@ function FloatingParticle({
   );
 }
 
-const PARTICLES = [
-  { x: 12, y: 20, size: 3, delay: 0 },
-  { x: 85, y: 15, size: 2, delay: 0.8 },
-  { x: 70, y: 70, size: 4, delay: 1.4 },
-  { x: 25, y: 75, size: 2, delay: 2.1 },
-  { x: 90, y: 55, size: 3, delay: 0.4 },
-  { x: 45, y: 10, size: 2, delay: 1.8 },
-  { x: 5, y: 50, size: 2, delay: 0.9 },
-  { x: 60, y: 85, size: 3, delay: 1.2 },
-];
-
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-
-  // Mouse parallax on the hero name
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
+
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
       if (!sectionRef.current) return;
@@ -188,7 +199,7 @@ export default function Hero() {
       const y = ((e.clientY - top) / height - 0.5) * 2;
       setMouse({ x, y });
     };
-    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mousemove", onMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
@@ -207,7 +218,6 @@ export default function Hero() {
     >
       <InkBrushBackground />
 
-      {/* Floating particles */}
       <div aria-hidden style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
         {PARTICLES.map((p, i) => (
           <FloatingParticle key={i} {...p} />
@@ -219,7 +229,7 @@ export default function Hero() {
         style={{
           maxWidth: 1200,
           margin: "0 auto",
-          padding: "130px 24px 80px",
+          padding: "120px 24px 80px",
           position: "relative",
           zIndex: 2,
           width: "100%",
@@ -228,21 +238,20 @@ export default function Hero() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "1fr auto",
-            gap: 48,
+            gridTemplateColumns: "1.15fr auto",
+            gap: 52,
             alignItems: "center",
           }}
           className="hero-grid"
         >
-          {/* Left Column: Name, Bio & CTAs */}
+          {/* Left Column */}
           <motion.div
             variants={staggerContainer}
             initial="hidden"
             animate="visible"
             style={{ maxWidth: 680 }}
           >
-            {/* Label */}
-            <motion.div variants={fadeUp} style={{ marginBottom: 24 }}>
+            <motion.div variants={fadeUp} style={{ marginBottom: 22 }}>
               <div
                 style={{
                   display: "inline-flex",
@@ -251,8 +260,8 @@ export default function Hero() {
                   padding: "6px 16px",
                   borderRadius: 999,
                   background: "rgba(212,175,55,0.08)",
-                  border: "1px solid rgba(212,175,55,0.2)",
-                  fontSize: "0.8rem",
+                  border: "1px solid rgba(212,175,55,0.25)",
+                  fontSize: "0.78rem",
                   fontWeight: 500,
                   color: "var(--accent)",
                   letterSpacing: "0.06em",
@@ -264,29 +273,28 @@ export default function Hero() {
                     width: 6,
                     height: 6,
                     borderRadius: "50%",
-                    background: "var(--accent)",
+                    background: "var(--accent-emerald)",
                     animation: "pulse-glow 2s ease-in-out infinite",
                   }}
                 />
-                Available for Opportunities
+                Open to ML &amp; AI Engineering Internships · Egypt / Remote
               </div>
             </motion.div>
 
-            {/* Name with parallax */}
             <motion.div
               variants={fadeUp}
               style={{
-                transform: `translate(${mouse.x * 6}px, ${mouse.y * 4}px)`,
+                transform: `translate(${mouse.x * 5}px, ${mouse.y * 3}px)`,
                 transition: "transform 0.3s ease-out",
-                marginBottom: 12,
+                marginBottom: 10,
               }}
             >
               <h1
                 className="font-heading"
                 style={{
-                  fontSize: "clamp(2.8rem, 6.5vw, 5.5rem)",
+                  fontSize: "clamp(2.7rem, 6vw, 5.1rem)",
                   fontWeight: 700,
-                  lineHeight: 1.05,
+                  lineHeight: 1.04,
                   letterSpacing: "-0.03em",
                   color: "var(--text-primary)",
                   margin: 0,
@@ -296,19 +304,18 @@ export default function Hero() {
               </h1>
             </motion.div>
 
-            {/* Typewriter title */}
-            <motion.div variants={fadeUp} style={{ marginBottom: 24 }}>
+            <motion.div variants={fadeUp} style={{ marginBottom: 20 }}>
               <p
                 className="font-heading"
                 style={{
-                  fontSize: "clamp(1.1rem, 2.5vw, 1.7rem)",
+                  fontSize: "clamp(1.1rem, 2.3vw, 1.55rem)",
                   fontWeight: 500,
                   color: "var(--text-secondary)",
                   margin: 0,
                   minHeight: "2.2rem",
                   display: "flex",
                   alignItems: "center",
-                  gap: 12,
+                  gap: 10,
                   flexWrap: "wrap",
                 }}
               >
@@ -316,24 +323,57 @@ export default function Hero() {
               </p>
             </motion.div>
 
-            {/* Bio */}
             <motion.p
               variants={fadeUp}
               style={{
                 color: "var(--text-secondary)",
-                fontSize: "clamp(0.9rem, 1.4vw, 1.05rem)",
+                fontSize: "clamp(0.92rem, 1.35vw, 1.04rem)",
                 lineHeight: 1.75,
-                maxWidth: 600,
-                marginBottom: 40,
+                maxWidth: 610,
+                marginBottom: 28,
               }}
             >
               {META.shortBio}
             </motion.p>
 
-            {/* CTA buttons */}
+            {/* Current Tech Telemetry Strip */}
             <motion.div
               variants={fadeUp}
-              style={{ display: "flex", gap: 14, flexWrap: "wrap", marginBottom: 52 }}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
+                flexWrap: "wrap",
+                marginBottom: 32,
+              }}
+            >
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 5,
+                  fontSize: "0.72rem",
+                  color: "var(--accent-cyan)",
+                  fontWeight: 600,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.06em",
+                  marginRight: 4,
+                }}
+              >
+                <Terminal size={13} />
+                Current Stack
+              </span>
+              {STACK_PILLS.map((pill) => (
+                <span key={pill} className="tech-tag">
+                  {pill}
+                </span>
+              ))}
+            </motion.div>
+
+            {/* CTA Buttons */}
+            <motion.div
+              variants={fadeUp}
+              style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 42 }}
             >
               <a
                 href="#projects"
@@ -343,52 +383,51 @@ export default function Hero() {
                   e.preventDefault();
                   document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                style={{ fontSize: "0.925rem", padding: "13px 26px" }}
+                style={{ fontSize: "0.92rem", padding: "12px 24px" }}
               >
                 <Layers size={16} />
-                View Projects
+                Explore Projects
               </a>
               <a
-                href="/cv/Bassem_Ramadan_Resume.docx"
-                download
+                href={META.cvPath}
+                target="_blank"
+                rel="noreferrer"
                 id="hero-download-cv"
                 className="btn btn-outline"
-                style={{ fontSize: "0.925rem", padding: "13px 26px" }}
+                style={{ fontSize: "0.92rem", padding: "12px 22px" }}
               >
-                <Download size={16} />
-                Download CV
+                <FileText size={16} />
+                Resume (PDF)
               </a>
               <a
-                href="#contact"
-                id="hero-contact"
+                href={META.cvDocxPath}
+                download
+                id="hero-download-docx"
                 className="btn btn-outline"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                style={{ fontSize: "0.925rem", padding: "13px 26px" }}
+                style={{ fontSize: "0.86rem", padding: "12px 18px" }}
+                aria-label="Download Resume DOCX"
               >
-                <Mail size={16} />
-                Contact Me
+                <Download size={15} />
+                DOCX
               </a>
             </motion.div>
 
-            {/* Social links */}
+            {/* Social Links */}
             <motion.div
               variants={fadeIn}
-              style={{ display: "flex", alignItems: "center", gap: 20 }}
+              style={{ display: "flex", alignItems: "center", gap: 18 }}
             >
               <span
                 style={{
                   color: "var(--text-secondary)",
-                  fontSize: "0.8rem",
-                  letterSpacing: "0.05em",
+                  fontSize: "0.78rem",
+                  letterSpacing: "0.06em",
                   textTransform: "uppercase",
                 }}
               >
                 Connect
               </span>
-              <div style={{ width: 40, height: 1, background: "var(--border)" }} />
+              <div style={{ width: 36, height: 1, background: "var(--border)" }} />
               {[
                 { icon: Github, href: META.githubUser, label: "GitHub" },
                 { icon: Linkedin, href: META.linkedin, label: "LinkedIn" },
@@ -420,112 +459,120 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: High-End Circular Portrait Avatar Frame */}
+          {/* Right Column: Portrait + Bento Telemetry Cards */}
           <motion.div
             variants={scaleIn}
             initial="hidden"
             animate="visible"
-            transition={{ delay: 0.3, duration: 0.8 }}
+            transition={{ delay: 0.25, duration: 0.7 }}
             style={{
               position: "relative",
               display: "flex",
-              justifyContent: "center",
+              flexDirection: "column",
               alignItems: "center",
+              gap: 20,
             }}
             className="hero-avatar-wrapper"
           >
-            {/* Ambient Background Radial Glow behind Avatar */}
-            <div
-              style={{
-                position: "absolute",
-                width: 380,
-                height: 380,
-                borderRadius: "50%",
-                background: "radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0.05) 55%, transparent 75%)",
-                filter: "blur(30px)",
-                pointerEvents: "none",
-              }}
-            />
-
-            {/* Rotating Decorative Outer Gold Ring */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-              style={{
-                position: "absolute",
-                width: 350,
-                height: 350,
-                borderRadius: "50%",
-                border: "1.5px dashed rgba(212, 175, 55, 0.35)",
-                pointerEvents: "none",
-              }}
-            />
-
-            {/* Secondary Glassmorphic Ring */}
-            <div
-              style={{
-                position: "absolute",
-                width: 326,
-                height: 326,
-                borderRadius: "50%",
-                border: "1px solid rgba(212, 175, 55, 0.2)",
-                boxShadow: "0 0 40px rgba(212, 175, 55, 0.15)",
-                pointerEvents: "none",
-              }}
-            />
-
-            {/* Main Portrait Circle Container */}
-            <div
-              style={{
-                position: "relative",
-                width: 300,
-                height: 300,
-                borderRadius: "50%",
-                padding: 6,
-                background: "linear-gradient(135deg, rgba(212,175,55,0.8) 0%, rgba(17,17,17,0.8) 50%, rgba(212,175,55,0.4) 100%)",
-                boxShadow: "0 20px 60px rgba(0,0,0,0.8), 0 0 50px rgba(212,175,55,0.25)",
-              }}
-            >
+            <div style={{ position: "relative", display: "flex", justifyContent: "center", alignItems: "center" }}>
               <div
                 style={{
-                  width: "100%",
-                  height: "100%",
+                  position: "absolute",
+                  width: 350,
+                  height: 350,
                   borderRadius: "50%",
-                  overflow: "hidden",
+                  background:
+                    "radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(56, 189, 248, 0.08) 55%, transparent 75%)",
+                  filter: "blur(32px)",
+                  pointerEvents: "none",
+                }}
+              />
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
+                style={{
+                  position: "absolute",
+                  width: 328,
+                  height: 328,
+                  borderRadius: "50%",
+                  border: "1.5px dashed rgba(212, 175, 55, 0.35)",
+                  pointerEvents: "none",
+                }}
+              />
+              <div
+                style={{
                   position: "relative",
-                  background: "#0a0a0a",
-                  border: "2px solid rgba(10, 10, 10, 0.9)",
+                  width: 290,
+                  height: 290,
+                  borderRadius: "50%",
+                  padding: 5,
+                  background:
+                    "linear-gradient(135deg, rgba(212,175,55,0.85) 0%, rgba(19,22,34,0.9) 52%, rgba(56,189,248,0.55) 100%)",
+                  boxShadow: "0 20px 60px rgba(0,0,0,0.8), 0 0 40px rgba(212,175,55,0.2)",
                 }}
               >
-                {/* User Photo */}
-                <img
-                  src="/me.jpeg"
-                  alt="Bassem Ramadan"
+                <div
                   style={{
                     width: "100%",
                     height: "100%",
-                    objectFit: "cover",
-                    objectPosition: "center 20%",
-                    filter: "contrast(1.04) brightness(0.98) saturate(1.05)",
-                    transition: "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+                    borderRadius: "50%",
+                    overflow: "hidden",
+                    position: "relative",
+                    background: "#07080d",
+                    border: "2px solid rgba(7, 8, 13, 0.9)",
                   }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.transform = "scale(1.06)";
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.transform = "scale(1)";
-                  }}
-                />
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/me.jpeg"
+                    alt="Bassem Ramadan portrait"
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: "center 20%",
+                      filter: "contrast(1.04) brightness(0.98) saturate(1.05)",
+                      transition: "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLElement).style.transform = "scale(1.05)";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLElement).style.transform = "scale(1)";
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
 
-                {/* Dark Ink Gradient Vignette Layer on Image Bottom */}
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: "radial-gradient(circle at center, transparent 40%, rgba(10,10,10,0.4) 100%)",
-                    pointerEvents: "none",
-                  }}
-                />
+            {/* Compact Telemetry Bento Pills */}
+            <div
+              className="bento-surface"
+              style={{
+                borderRadius: "var(--radius-lg)",
+                padding: "14px 18px",
+                display: "grid",
+                gridTemplateColumns: "1fr 1fr",
+                gap: 14,
+                width: "100%",
+                maxWidth: 320,
+              }}
+            >
+              <div>
+                <p style={{ fontSize: "0.68rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                  ANU · GPA
+                </p>
+                <p className="font-mono-num" style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)" }}>
+                  3.14 / 4.0
+                </p>
+              </div>
+              <div>
+                <p style={{ fontSize: "0.68rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+                  NTI / Huawei
+                </p>
+                <p className="font-mono-num" style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--accent)" }}>
+                  96% · 88.5%
+                </p>
               </div>
             </div>
           </motion.div>
@@ -536,10 +583,10 @@ export default function Hero() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
+        transition={{ delay: 1.1 }}
         style={{
           position: "absolute",
-          bottom: 36,
+          bottom: 28,
           left: "50%",
           transform: "translateX(-50%)",
           display: "flex",
@@ -568,7 +615,7 @@ export default function Hero() {
             justify-items: center;
           }
           .hero-avatar-wrapper {
-            margin-top: 32px;
+            margin-top: 12px;
             order: -1;
           }
         }

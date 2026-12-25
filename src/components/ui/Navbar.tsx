@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { META } from "@/data/meta";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -10,6 +11,7 @@ const NAV_LINKS = [
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Education", href: "#education" },
+  { label: "Certs", href: "#certifications" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -24,7 +26,15 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Active section detection
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   useEffect(() => {
     const sections = NAV_LINKS.map((l) => l.href.slice(1));
     const observer = new IntersectionObserver(
@@ -33,7 +43,7 @@ export default function Navbar() {
           if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { threshold: 0.3 }
+      { threshold: 0.25 }
     );
     sections.forEach((id) => {
       const el = document.getElementById(id);
@@ -58,7 +68,6 @@ export default function Navbar() {
       >
         <div className="container" style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: 68 }}>
-            {/* Logo */}
             <motion.a
               href="#"
               initial={{ opacity: 0, x: -20 }}
@@ -77,14 +86,14 @@ export default function Navbar() {
                   width: 38,
                   height: 38,
                   borderRadius: 10,
-                  background: "var(--accent)",
+                  background: "linear-gradient(135deg, #e5c158, #d4af37)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontFamily: "Space Grotesk, sans-serif",
+                  fontFamily: "var(--font-heading), sans-serif",
                   fontWeight: 700,
-                  fontSize: "1rem",
-                  color: "#0a0a0a",
+                  fontSize: "0.98rem",
+                  color: "#07080d",
                   letterSpacing: "-0.5px",
                   flexShrink: 0,
                 }}
@@ -93,80 +102,67 @@ export default function Navbar() {
               </div>
               <span
                 className="font-heading hide-mobile"
-                style={{ fontWeight: 600, fontSize: "1rem", color: "var(--text-primary)" }}
+                style={{ fontWeight: 600, fontSize: "0.98rem", color: "var(--text-primary)" }}
               >
                 Bassem Ramadan
               </span>
             </motion.a>
 
-            {/* Desktop Links */}
             <motion.div
               className="hide-mobile"
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              style={{ display: "flex", alignItems: "center", gap: 6 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
+              style={{ display: "flex", alignItems: "center", gap: 4 }}
             >
-              {NAV_LINKS.map((link) => (
-                <button
-                  key={link.href}
-                  id={`nav-${link.label.toLowerCase()}`}
-                  onClick={() => handleNavClick(link.href)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    cursor: "pointer",
-                    padding: "6px 14px",
-                    borderRadius: 8,
-                    fontSize: "0.875rem",
-                    fontWeight: 500,
-                    color:
-                      activeSection === link.href.slice(1)
-                        ? "var(--accent)"
-                        : "var(--text-secondary)",
-                    transition: "color 0.2s, background 0.2s",
-                    fontFamily: "Inter, sans-serif",
-                  }}
-                  onMouseEnter={(e) => {
-                    if (activeSection !== link.href.slice(1)) {
-                      (e.target as HTMLElement).style.color = "var(--text-primary)";
-                      (e.target as HTMLElement).style.background = "rgba(255,255,255,0.05)";
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (activeSection !== link.href.slice(1)) {
-                      (e.target as HTMLElement).style.color = "var(--text-secondary)";
-                      (e.target as HTMLElement).style.background = "transparent";
-                    }
-                  }}
-                >
-                  {link.label}
-                </button>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const isActive = activeSection === link.href.slice(1);
+                return (
+                  <button
+                    key={link.href}
+                    type="button"
+                    id={`nav-${link.label.toLowerCase()}`}
+                    onClick={() => handleNavClick(link.href)}
+                    style={{
+                      background: isActive ? "rgba(212,175,55,0.1)" : "transparent",
+                      border: "none",
+                      cursor: "pointer",
+                      padding: "6px 12px",
+                      borderRadius: 8,
+                      fontSize: "0.85rem",
+                      fontWeight: 500,
+                      color: isActive ? "var(--accent)" : "var(--text-secondary)",
+                      transition: "color 0.2s, background 0.2s",
+                    }}
+                  >
+                    {link.label}
+                  </button>
+                );
+              })}
             </motion.div>
 
-            {/* CTA + Mobile hamburger */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.12 }}
               style={{ display: "flex", alignItems: "center", gap: 12 }}
             >
               <a
-                href="/cv/Bassem_Ramadan_Resume.docx"
-                download
+                href={META.cvPath}
+                target="_blank"
+                rel="noreferrer"
                 className="btn btn-primary hide-mobile"
-                style={{ padding: "8px 18px", fontSize: "0.84rem" }}
+                style={{ padding: "8px 16px", fontSize: "0.82rem" }}
                 id="nav-download-cv"
               >
-                Download CV
+                Resume (PDF)
               </a>
 
-              {/* Mobile hamburger */}
               <button
+                type="button"
                 aria-label={mobileOpen ? "Close menu" : "Open menu"}
                 aria-expanded={mobileOpen}
-                onClick={() => setMobileOpen(!mobileOpen)}
+                onClick={() => setMobileOpen((v) => !v)}
                 style={{
                   background: "none",
                   border: "1px solid var(--border)",
@@ -184,18 +180,19 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Progress bar */}
         <ProgressBar />
       </nav>
 
-      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
             initial={{ opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: "fixed",
               top: 0,
@@ -205,34 +202,34 @@ export default function Navbar() {
               background: "var(--surface)",
               borderLeft: "1px solid var(--border)",
               zIndex: 60,
-              padding: "80px 32px 32px",
+              padding: "80px 28px 32px",
               display: "flex",
               flexDirection: "column",
-              gap: 8,
+              gap: 6,
             }}
           >
             {NAV_LINKS.map((link, i) => (
               <motion.button
                 key={link.href}
+                type="button"
                 id={`mobile-nav-${link.label.toLowerCase()}`}
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
+                transition={{ delay: i * 0.04 }}
                 onClick={() => handleNavClick(link.href)}
                 style={{
                   background: "none",
                   border: "none",
                   cursor: "pointer",
-                  padding: "12px 16px",
+                  padding: "12px 14px",
                   borderRadius: 10,
-                  fontSize: "1rem",
+                  fontSize: "0.98rem",
                   fontWeight: 500,
                   color:
                     activeSection === link.href.slice(1)
                       ? "var(--accent)"
                       : "var(--text-primary)",
                   textAlign: "left",
-                  fontFamily: "Inter, sans-serif",
                   borderBottom: "1px solid var(--border)",
                 }}
               >
@@ -242,19 +239,19 @@ export default function Navbar() {
             <motion.a
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              href="/cv/Bassem_Ramadan_Resume.docx"
-              download
+              transition={{ delay: 0.3 }}
+              href={META.cvPath}
+              target="_blank"
+              rel="noreferrer"
               className="btn btn-primary"
-              style={{ marginTop: 24, textAlign: "center", justifyContent: "center" }}
+              style={{ marginTop: 20, textAlign: "center", justifyContent: "center" }}
             >
-              Download CV
+              Resume (PDF)
             </motion.a>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -306,7 +303,7 @@ function ProgressBar() {
         left: 0,
         height: 2,
         width: `${progress}%`,
-        background: "linear-gradient(90deg, var(--accent), transparent)",
+        background: "linear-gradient(90deg, var(--accent), var(--accent-cyan), transparent)",
         transition: "width 0.05s linear",
         borderRadius: "0 2px 2px 0",
       }}

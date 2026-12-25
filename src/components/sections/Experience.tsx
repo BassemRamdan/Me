@@ -121,9 +121,8 @@ export default function Experience() {
             style={{ flex: 1, minWidth: 0 }}
           >
             <div
+              className="bento-surface"
               style={{
-                background: "var(--card)",
-                border: "1px solid var(--border)",
                 borderRadius: "var(--radius-xl)",
                 overflow: "hidden",
                 transition: "all 0.3s",

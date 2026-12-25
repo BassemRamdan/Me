@@ -56,7 +56,7 @@ export default function Footer() {
               </span>
             </div>
             <p style={{ color: "var(--text-secondary)", fontSize: "0.875rem", maxWidth: 360, lineHeight: 1.6 }}>
-              Data Scientist &amp; ML Engineer building intelligent solutions that bridge the gap between data and real-world impact.
+              Data Scientist &amp; ML Engineer architecting tested NLP, Computer Vision, MLOps &amp; Agentic AI systems.
             </p>
           </div>
 

@@ -2,14 +2,14 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { Brain, Code2, Database, Rocket, BookOpen, Award } from "lucide-react";
+import { Brain, Code2, Cpu, Rocket, BookOpen, Award, ShieldCheck, Layers } from "lucide-react";
 import { staggerContainer, fadeUp, slideInLeft, slideInRight } from "@/lib/motion";
 
 const STATS = [
-  { label: "AI & ML Projects", value: "16+", icon: Brain },
-  { label: "Certifications", value: "4", icon: Award },
-  { label: "Technologies", value: "25+", icon: Code2 },
-  { label: "Live Deployments", value: "7", icon: Rocket },
+  { label: "Verified AI & CS Repos", value: "18+", icon: Brain },
+  { label: "Official Certificates", value: "5", icon: Award },
+  { label: "Automated Pytest Cases", value: "80+", icon: ShieldCheck },
+  { label: "Core AI/Web Stack", value: "30+", icon: Code2 },
 ];
 
 export default function About() {
@@ -23,7 +23,6 @@ export default function About() {
       className="section-padding"
       style={{ background: "transparent", position: "relative", overflow: "hidden" }}
     >
-      {/* Faint background accent */}
       <div
         aria-hidden
         style={{
@@ -40,12 +39,11 @@ export default function About() {
       />
 
       <div className="container" style={{ maxWidth: 1200, margin: "0 auto", padding: "0 24px" }}>
-        {/* Section header */}
         <motion.div
           variants={staggerContainer}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          style={{ marginBottom: 64 }}
+          style={{ marginBottom: 56 }}
         >
           <motion.p
             variants={fadeUp}
@@ -71,40 +69,36 @@ export default function About() {
                 margin: 0,
               }}
             >
-              Turning Data into{" "}
-              <span className="gradient-text">Intelligence</span>
+              Engineering Tested <span className="gradient-text">AI Systems</span>
             </h2>
           </motion.div>
-          <motion.div variants={fadeUp} className="ink-divider" style={{ marginTop: 20 }} />
+          <motion.div variants={fadeUp} className="ink-divider" style={{ marginTop: 18 }} />
         </motion.div>
 
-        {/* Content grid */}
         <div
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 1fr",
-            gap: 64,
+            gap: 48,
             alignItems: "start",
           }}
           className="about-grid"
         >
-          {/* Left — text */}
+          {/* Left — narrative card */}
           <motion.div
             variants={slideInLeft}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
           >
             <div
+              className="bento-surface"
               style={{
-                background: "var(--card)",
-                border: "1px solid var(--border)",
                 borderRadius: "var(--radius-xl)",
-                padding: 40,
+                padding: 38,
                 position: "relative",
                 overflow: "hidden",
               }}
             >
-              {/* Gold accent line */}
               <div
                 style={{
                   position: "absolute",
@@ -112,19 +106,18 @@ export default function About() {
                   left: 0,
                   width: "100%",
                   height: 3,
-                  background: "linear-gradient(90deg, var(--accent), transparent)",
-                  borderRadius: "20px 20px 0 0",
+                  background: "linear-gradient(90deg, var(--accent), var(--accent-cyan), transparent)",
                 }}
               />
 
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 22 }}>
                 <div
                   style={{
                     width: 40,
                     height: 40,
                     borderRadius: 10,
                     background: "var(--accent-muted)",
-                    border: "1px solid rgba(212,175,55,0.2)",
+                    border: "1px solid rgba(212,175,55,0.22)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -135,70 +128,72 @@ export default function About() {
                 </div>
                 <h3
                   className="font-heading"
-                  style={{ fontWeight: 600, fontSize: "1.1rem", color: "var(--text-primary)", margin: 0 }}
+                  style={{ fontWeight: 600, fontSize: "1.12rem", color: "var(--text-primary)", margin: 0 }}
                 >
-                  My Journey
+                  From Models to Production Pipelines
                 </h3>
               </div>
 
-              <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: 20, fontSize: "0.95rem" }}>
-                I'm a <strong style={{ color: "var(--text-primary)" }}>Computer Science student</strong> at Alexandria National University, specialising in <strong style={{ color: "var(--accent)" }}>Intelligent Systems</strong> — the intersection of AI, data, and software engineering.
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: 18, fontSize: "0.95rem" }}>
+                I&apos;m a third-year <strong style={{ color: "var(--text-primary)" }}>Computer Science</strong> undergraduate at Alexandria National University specializing in <strong style={{ color: "var(--accent)" }}>Intelligent Systems</strong> (Class of 2028, GPA <span className="font-mono-num">3.14/4.0</span>).
               </p>
-              <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: 20, fontSize: "0.95rem" }}>
-                My passion lies in building <strong style={{ color: "var(--text-primary)" }}>end-to-end AI pipelines</strong>: from raw data wrangling and feature engineering all the way to production-ready deployments. I've shipped multiple real-world projects to Streamlit Cloud, solving genuine problems in healthcare, education, and entertainment.
+              <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, marginBottom: 18, fontSize: "0.95rem" }}>
+                My focus has evolved beyond standalone notebooks into <strong style={{ color: "var(--text-primary)" }}>tested, production-grade AI engineering</strong>: leading multitask <span style={{ color: "var(--accent-cyan)" }}>AraBERTv02</span> cross-lingual NLP models with Next.js + Groq RAG studios, shipping <span style={{ color: "var(--accent)" }}>YOLO11s</span> Computer Vision MLOps services via FastAPI, Docker &amp; MLflow, and enforcing strict leakage-free validation contracts.
               </p>
               <p style={{ color: "var(--text-secondary)", lineHeight: 1.8, fontSize: "0.95rem" }}>
-                Alongside my academic work, I've taken on <strong style={{ color: "var(--text-primary)" }}>freelance software development</strong> projects — building complete desktop management systems for local businesses — proving I can translate client requirements into reliable, polished software.
+                I also build <strong style={{ color: "var(--text-primary)" }}>safety-gated AI agents</strong> (such as CloudBot for AWS EC2 with SHA confirmation gates and ChromaDB RAG) alongside freelance Java/MySQL desktop systems for local businesses.
               </p>
             </div>
           </motion.div>
 
-          {/* Right — highlights */}
+          {/* Right — 4 specialization cards */}
           <motion.div
             variants={slideInRight}
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
-            style={{ display: "flex", flexDirection: "column", gap: 20 }}
+            style={{ display: "flex", flexDirection: "column", gap: 16 }}
           >
             {[
               {
-                icon: Brain,
-                title: "Machine & Deep Learning",
-                body: "Proficient in Scikit-learn, XGBoost, LightGBM, CatBoost, and PyTorch. I build, tune, and evaluate production-grade models for classification, regression, and clustering.",
+                icon: Layers,
+                title: "Multitask NLP & Transformers",
+                accent: "#38bdf8",
+                body: "Led M4 Shared AraBERTv02-Large + DialectHead cutting trainable weights by 49.7% (99.89% LID, 70.24% sentiment) alongside from-scratch PyTorch Transformers and 9,602-entry Arabizi normalization.",
               },
               {
-                icon: Database,
-                title: "Data Science & Analysis",
-                body: "From EDA to advanced feature engineering, dimensionality reduction (PCA), and statistical modelling. I transform messy datasets into clean, actionable insights.",
+                icon: Cpu,
+                title: "Computer Vision & MLOps",
+                accent: "#d4af37",
+                body: "Engineered Retail Vision (YOLO11s @ 960px, 0.8726 mAP@0.5 across 2,935 held-out test images) with dHash deduplication, EXIF-safe preprocessing, MLflow, Docker, and drift monitoring.",
               },
               {
-                icon: Code2,
-                title: "Computer Vision & Expert Systems",
-                body: "OpenCV, MediaPipe, CNN architectures, and Experta rule-based systems combined with fuzzy logic and genetic algorithms for intelligent decision-making.",
+                icon: ShieldCheck,
+                title: "Agentic AI & RAG Guardrails",
+                accent: "#34d399",
+                body: "Built CloudBot and bilingual Groq/BM25 RAG assistants enforcing deterministic Python policy allowlists, SHA-hashed human confirmation workflows, and verifiable source citations.",
               },
               {
                 icon: Rocket,
-                title: "Deployment & Freelancing",
-                body: "All my AI projects are deployed on Streamlit Cloud. I also freelance as a Java developer, shipping complete business software systems for SMEs.",
+                title: "Full-Stack AI & Software Engineering",
+                accent: "#a78bfa",
+                body: "Deliver tested backends and UIs with FastAPI, Next.js 15/16, TypeScript, Streamlit, pytest suites, and relational Java/MySQL freelance systems.",
               },
-            ].map(({ icon: Icon, title, body }, i) => (
+            ].map(({ icon: Icon, title, accent, body }, i) => (
               <motion.div
                 key={title}
-                initial={{ opacity: 0, x: 30 }}
+                initial={{ opacity: 0, x: 24 }}
                 animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: 0.1 + i * 0.08, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ delay: 0.08 + i * 0.07, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                className="bento-surface"
                 style={{
                   display: "flex",
                   gap: 16,
-                  padding: "20px 24px",
-                  background: "var(--card)",
-                  border: "1px solid var(--border)",
+                  padding: "18px 22px",
                   borderRadius: "var(--radius-md)",
-                  transition: "all 0.3s",
-                  cursor: "default",
+                  transition: "border-color 0.25s, transform 0.25s",
                 }}
                 onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(212,175,55,0.3)";
+                  (e.currentTarget as HTMLElement).style.borderColor = `${accent}55`;
                   (e.currentTarget as HTMLElement).style.transform = "translateX(4px)";
                 }}
                 onMouseLeave={(e) => {
@@ -208,29 +203,29 @@ export default function About() {
               >
                 <div
                   style={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: 9,
-                    background: "var(--accent-muted)",
-                    border: "1px solid rgba(212,175,55,0.15)",
+                    width: 38,
+                    height: 38,
+                    borderRadius: 10,
+                    background: `${accent}15`,
+                    border: `1px solid ${accent}33`,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    color: "var(--accent)",
+                    color: accent,
                     flexShrink: 0,
                     marginTop: 2,
                   }}
                 >
-                  <Icon size={16} />
+                  <Icon size={17} />
                 </div>
                 <div>
                   <h4
                     className="font-heading"
-                    style={{ fontWeight: 600, fontSize: "0.95rem", color: "var(--text-primary)", marginBottom: 4 }}
+                    style={{ fontWeight: 600, fontSize: "0.96rem", color: "var(--text-primary)", marginBottom: 4 }}
                   >
                     {title}
                   </h4>
-                  <p style={{ color: "var(--text-secondary)", fontSize: "0.85rem", lineHeight: 1.6, margin: 0 }}>
+                  <p style={{ color: "var(--text-secondary)", fontSize: "0.84rem", lineHeight: 1.6, margin: 0 }}>
                     {body}
                   </p>
                 </div>
@@ -248,7 +243,7 @@ export default function About() {
             display: "grid",
             gridTemplateColumns: "repeat(4, 1fr)",
             gap: 20,
-            marginTop: 64,
+            marginTop: 56,
           }}
           className="stats-grid"
         >
@@ -256,16 +251,15 @@ export default function About() {
             <motion.div
               key={label}
               variants={fadeUp}
+              className="bento-surface"
               style={{
-                padding: "28px 24px",
-                background: "var(--card)",
-                border: "1px solid var(--border)",
+                padding: "26px 20px",
                 borderRadius: "var(--radius-lg)",
                 textAlign: "center",
-                transition: "all 0.3s",
+                transition: "border-color 0.25s, transform 0.25s",
               }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(212,175,55,0.3)";
+                (e.currentTarget as HTMLElement).style.borderColor = "rgba(212,175,55,0.35)";
                 (e.currentTarget as HTMLElement).style.transform = "translateY(-4px)";
               }}
               onMouseLeave={(e) => {
@@ -275,27 +269,27 @@ export default function About() {
             >
               <div
                 style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 12,
+                  width: 42,
+                  height: 42,
+                  borderRadius: 11,
                   background: "var(--accent-muted)",
-                  border: "1px solid rgba(212,175,55,0.2)",
+                  border: "1px solid rgba(212,175,55,0.22)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
                   color: "var(--accent)",
-                  margin: "0 auto 16px",
+                  margin: "0 auto 14px",
                 }}
               >
-                <Icon size={20} />
+                <Icon size={19} />
               </div>
               <p
-                className="font-heading"
+                className="font-heading font-mono-num"
                 style={{ fontSize: "2rem", fontWeight: 700, color: "var(--accent)", margin: 0, lineHeight: 1 }}
               >
                 {value}
               </p>
-              <p style={{ color: "var(--text-secondary)", fontSize: "0.82rem", marginTop: 6 }}>
+              <p style={{ color: "var(--text-secondary)", fontSize: "0.82rem", marginTop: 8 }}>
                 {label}
               </p>
             </motion.div>
@@ -305,11 +299,8 @@ export default function About() {
 
       <style>{`
         @media (max-width: 900px) {
-          .about-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+          .about-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
           .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        }
-        @media (max-width: 480px) {
-          .stats-grid { grid-template-columns: 1fr 1fr !important; }
         }
       `}</style>
     </section>
