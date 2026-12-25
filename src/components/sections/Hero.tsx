@@ -459,7 +459,7 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Portrait + Bento Telemetry Cards */}
+          {/* Right Column: Circular Portrait Avatar Frame */}
           <motion.div
             variants={scaleIn}
             initial="hidden"
@@ -468,9 +468,8 @@ export default function Hero() {
             style={{
               position: "relative",
               display: "flex",
-              flexDirection: "column",
+              justifyContent: "center",
               alignItems: "center",
-              gap: 20,
             }}
             className="hero-avatar-wrapper"
           >
@@ -502,8 +501,8 @@ export default function Hero() {
               <div
                 style={{
                   position: "relative",
-                  width: 290,
-                  height: 290,
+                  width: 300,
+                  height: 300,
                   borderRadius: "50%",
                   padding: 5,
                   background:
@@ -542,37 +541,6 @@ export default function Hero() {
                     }}
                   />
                 </div>
-              </div>
-            </div>
-
-            {/* Compact Telemetry Bento Pills */}
-            <div
-              className="bento-surface"
-              style={{
-                borderRadius: "var(--radius-lg)",
-                padding: "14px 18px",
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: 14,
-                width: "100%",
-                maxWidth: 320,
-              }}
-            >
-              <div>
-                <p style={{ fontSize: "0.68rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                  ANU · GPA
-                </p>
-                <p className="font-mono-num" style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--text-primary)" }}>
-                  3.14 / 4.0
-                </p>
-              </div>
-              <div>
-                <p style={{ fontSize: "0.68rem", color: "var(--text-secondary)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                  NTI / Huawei
-                </p>
-                <p className="font-mono-num" style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--accent)" }}>
-                  96% · 88.5%
-                </p>
               </div>
             </div>
           </motion.div>
